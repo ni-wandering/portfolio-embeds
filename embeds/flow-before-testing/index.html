@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Round 2 checkout flow: after testing</title>
+<title>Round 2 checkout flow: before</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;700&display=swap">
 <style>
 .rf{
+  --bg:#F5F0E3; /* match your page background */
   --ink:#2A1C19; --body:#3D3A38; --muted:#6E5E56;
   --cream:#FFFBF3; --beige:#F5F0E3;
   --red:#DA1F26; --red-deep:#B1171D; --red-tint:#FBE4E0;
@@ -22,12 +23,12 @@ html,body{margin:0}
 .rf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* width:100% stops the chart shrinking to nothing inside Framer's embed box */
-.rf{display:block;width:100%;max-width:880px;margin:0 auto;padding:48px 8px 4px;container-type:inline-size;background:transparent;font-family:var(--text);color:var(--body);-webkit-font-smoothing:antialiased;text-align:left}
+.rf{display:block;width:100%;max-width:880px;margin:0 auto;padding:48px 8px 16px;container-type:inline-size;background:transparent;font-family:var(--text);color:var(--body);-webkit-font-smoothing:antialiased;text-align:left}
 
 /* Stage: two rows, one per option */
 .rf-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.15fr) 44px minmax(0,1fr) 64px minmax(0,1fr);grid-template-rows:minmax(100px,auto) minmax(100px,auto);row-gap:24px;padding:0 16px 16px}
 .rf-zone{grid-column:1/6;grid-row:1/3;margin:-28px -14px -16px;border:2px dashed rgba(42,28,25,.32);border-radius:20px;background:rgba(255,251,243,.5);position:relative;z-index:0}
-.rf-zone-label{position:absolute;top:-13px;left:14px;padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--cream);font:700 11px/16px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.rf-zone-label{position:absolute;top:-13px;left:14px;padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);font:700 11px/16px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 
 .rf-wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
 .rf-wire{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round;transition:stroke .3s}
@@ -44,7 +45,7 @@ html,body{margin:0}
 .rf[data-mode="after"] .p{grid-row:1/3}
 .q{grid-column:5;grid-row:2}
 .r{grid-column:7;grid-row:2}
-.rf-or{grid-column:3;grid-row:1/3;align-self:center;justify-self:center;position:relative;z-index:3;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--cream);font:700 12px/16px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.rf-or{grid-column:3;grid-row:1/3;align-self:center;justify-self:center;position:relative;z-index:3;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);font:700 12px/16px var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 
 .rf-ico{display:none;width:24px;height:24px;flex:none}
 .rf-step.tall .rf-ico{display:block}
@@ -75,7 +76,7 @@ html,body{margin:0}
 
 /* Caption */
 .rf-cap{margin-top:40px;display:flex;align-items:flex-start;gap:16px;padding:0 2px}
-.rf-cap-text{flex:1;min-width:0;min-height:50px;display:flex;flex-direction:column;gap:4px}
+.rf-cap-text{flex:1;min-width:0;min-height:76px;display:flex;flex-direction:column;gap:4px}
 .rf-kick{font:700 12px/20px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .rf-text{margin:0;font-size:17px;line-height:26px;color:var(--body);max-width:62ch}
 .rf-cap.swap .rf-text,.rf-cap.swap .rf-kick{animation:rf-fadein .35s ease}
@@ -91,8 +92,8 @@ html,body{margin:0}
 @keyframes rf-shake{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 @keyframes rf-fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-/* Phone width: the flow runs top to bottom, options side by side */
-@media (max-width: 1320px){
+/* Below 672px: the flow runs top to bottom, options side by side */
+@media (max-width: 671.98px){
   .rf-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 32px auto 40px auto 56px auto;column-gap:24px;row-gap:0}
   .rf-zone{grid-column:1/3;grid-row:1/6}
   .s1{grid-column:1/3;grid-row:1}
@@ -109,7 +110,6 @@ html,body{margin:0}
   .rf-step.tall{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:14px 16px}
   .rf-tag{grid-column:1;grid-row:7;align-self:center;justify-self:end;margin:0 2px 0 0}
   .rf-cap{margin-top:36px}
-  .rf-cap-text{min-height:0}
   .rf-text{font-size:16px;line-height:24px}
 }
 
@@ -120,16 +120,16 @@ html,body{margin:0}
 </head>
 <body>
 
-<div class="rf" id="pika-r2-after" data-mode="after">
-  <p class="rf-sr">After testing. From the cart, auto-apply uses points on eligible items, or people pick eligible items themselves. Then they pay in checkout. The Rewards page step is removed.</p>
+<div class="rf" id="pika-r2-before" data-mode="before">
+  <p class="rf-sr">Round 2 version. From the cart, auto-apply uses points on eligible items, then people pay in checkout. Or they pick eligible items themselves: a pop-up asks if they want to keep auto-apply on, then the Rewards page opens, outside checkout.</p>
 
   <div class="rf-stage" aria-hidden="true">
     <div class="rf-zone"><span class="rf-zone-label">Checkout screen</span></div>
     <svg class="rf-wires" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <marker id="pika-r2-after-h-idle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="rgba(42,28,25,.22)"/></marker>
-        <marker id="pika-r2-after-h-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2A1C19"/></marker>
-        <marker id="pika-r2-after-h-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#DA1F26"/></marker>
+        <marker id="pika-r2-before-h-idle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="rgba(42,28,25,.22)"/></marker>
+        <marker id="pika-r2-before-h-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2A1C19"/></marker>
+        <marker id="pika-r2-before-h-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#DA1F26"/></marker>
       </defs>
       <g class="rf-wire-group"></g>
       <circle class="rf-dot" r="5" cx="-20" cy="-20"/>
@@ -139,7 +139,9 @@ html,body{margin:0}
     <div class="rf-step b"></div>
     <span class="rf-or">or</span>
     <div class="rf-step p"></div>
+    <div class="rf-step q"></div>
     <div class="rf-step r"></div>
+    <span class="rf-tag">Leaves checkout</span>
   </div>
 
   <div class="rf-cap">
@@ -167,14 +169,15 @@ html,body{margin:0}
   // ---- Edit the words here ----
   const CARDS = {
     s1: { icon: 'cart', title: 'Cart', tall: true },
-    a:  { title: 'Points applied',  sub: 'Uses points on eligible items' },
-    b:  { title: 'Choose manually', sub: 'Pick eligible items' },
-    p:  { icon: 'card', title: 'Pay', sub: 'Stays in checkout', good: true, tall: true },
-    r:  { title: 'Removed',         sub: 'Rewards page', ghost: true }
+    a:  { title: 'Auto-apply',     sub: 'Uses points on eligible items' },
+    b:  { title: 'Choose rewards', sub: 'Pick eligible items' },
+    p:  { title: 'Pay',            sub: 'In checkout' },
+    q:  { title: 'Pop-up',         sub: 'Keep auto on?', bad: true },
+    r:  { title: 'Rewards page',   sub: 'Reward categories', bad: true }
   };
-  // Lines: 0 Cart > Points applied, 1 Cart > Choose manually,
-  //        2 Points applied > Pay, 3 Choose manually > Pay
-  const WIRES = [['s1', 'a'], ['s1', 'b'], ['a', 'p'], ['b', 'p']];
+  // Lines: 0 Cart > Auto-apply, 1 Cart > Choose rewards, 2 Auto-apply > Pay,
+  //        3 Choose rewards > Pop-up (red), 4 Pop-up > Rewards page (red)
+  const WIRES = [['s1', 'a'], ['s1', 'b'], ['a', 'p'], ['b', 'q', true], ['q', 'r', true]];
   const FIRST = ['Step 1', 'Some items in the cart can use points.'];
   function sequence({ set, run, setWire, caption, tag, restart }) {
     return [
@@ -182,20 +185,21 @@ html,body{margin:0}
       [DWELL,       () => { set('s1', 'done'); run(0); }],
       [TRAVEL,      () => { set('a', 'active'); caption('Option A', 'Auto-apply does it for them.'); }],
       [DWELL,       () => { set('a', 'done'); run(2); }],
-      [TRAVEL,      () => { set('p', 'success'); caption('Then', 'They pay in checkout.'); }],
+      [TRAVEL,      () => { set('p', 'active'); caption('Then', 'They pay in checkout.'); }],
       [DWELL + 300, () => { set('a', 'idle'); set('p', 'idle'); setWire(0, 'idle'); setWire(2, 'idle'); run(1);
                             caption('Option B', 'Or they pick eligible items themselves.'); }],
       [TRAVEL,      () => set('b', 'active')],
-      [DWELL + 300, () => { set('b', 'done'); run(3); }],
-      [TRAVEL,      () => { set('p', 'success'); caption('Then', 'They pay. Both ways stay in checkout.'); }],
-      [DWELL + 400, () => { set('a', 'done'); setWire(0, 'done'); setWire(2, 'done'); set('r', 'ghost');
-                            caption('What changed', 'No Rewards page. It all stays in checkout.'); }],
+      [DWELL,       () => { set('b', 'done'); run(3); }],
+      [TRAVEL,      () => { set('q', 'broken'); caption('Then', 'A pop-up asks: keep auto-apply on?'); }],
+      [DWELL + 200, () => { run(4); tag(true); }],
+      [TRAVEL,      () => { set('r', 'broken'); caption('Then', 'The Rewards page opens, outside checkout.'); }],
+      [DWELL + 600, () => { set('a', 'done'); set('p', 'done'); setWire(0, 'done'); setWire(2, 'done'); }],
       [HOLD,        restart]
     ];
   }
   // ---- End of words ----
 
-  const ID = 'pika-r2-after';
+  const ID = 'pika-r2-before';
   const root = document.getElementById(ID);
   const stage = root.querySelector('.rf-stage');
   const svgEl = root.querySelector('.rf-wires');
@@ -314,7 +318,7 @@ html,body{margin:0}
     tick();
   }
 
-  // End of a run: the chart already shows the full view, so just rest and wait for the next hover or tap.
+  // End of a run: the chart already shows the full view, so just rest and wait for the next hover.
   function finish() {
     playing = false;
     root.classList.add('rf-static');
