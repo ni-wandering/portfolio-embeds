@@ -17,7 +17,7 @@
   --text: #3D3A38;          /* body text */
   --muted: #6E5E56;         /* the "leaves" card */
   --card: #FFFBF3;          /* card background */
-  --page: #F5F0E3;          /* section background (set to transparent in Framer if the page already has it) */
+  --page: transparent;      /* background behind the cards. Transparent so the Framer section shows through */
 
   --radius: 16px;
   --border: 2px;
@@ -39,22 +39,21 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--page, #F5F0E3); }
+body { background: transparent; }
 
 .rjf-wrap {
   container: flow / inline-size;
   width: 100%;
-  padding: clamp(16px, 3vw, 32px);
+  padding: 0;
   background: var(--page);
 }
 .rjf {
   display: flex;
   align-items: stretch;
   gap: var(--gap);
-  max-width: 1100px;
   list-style: none;
   padding: 0;
-  margin: 0 auto;
+  margin: 0;
   font-family: "Google Sans Flex", system-ui, sans-serif;
   color: var(--text);
 }
@@ -68,17 +67,17 @@ body { background: var(--page, #F5F0E3); }
   background: var(--card);
   border: var(--border) solid var(--ink);
   border-radius: var(--radius);
-  box-shadow: 0 0 0 var(--ink);
+  box-shadow: inset 0 0 0 0 var(--accent);
   opacity: .35;
-  transform: translateY(8px);
-  transition: opacity var(--move) ease, transform var(--move) cubic-bezier(.2,.8,.2,1), box-shadow var(--move) ease;
+  transition: opacity var(--move) ease, border-color var(--move) ease, box-shadow var(--move) ease;
 }
-.rjf-card.is-seen { opacity: 1; transform: none; }
-.rjf-card.is-now  { box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
+.rjf-card.is-seen { opacity: 1; }
+/* Active step: accent ring drawn inside the card, so nothing pokes past the edges */
+.rjf-card.is-now  { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
 .rjf-card--leave { border-style: dashed; border-color: var(--muted); background: transparent; }
 .rjf-card--leave .rjf-title, .rjf-card--leave .rjf-body { color: var(--muted); }
-.rjf-card--leave.is-now { box-shadow: none; transform: none; }
+.rjf-card--leave.is-now { border-color: var(--muted); box-shadow: none; }
 .rjf-card--leave .rjf-icon { color: var(--muted); }
 
 .rjf-icon {
@@ -141,7 +140,7 @@ body { background: var(--page, #F5F0E3); }
 /* Static for people who turn motion off */
 @media (prefers-reduced-motion: reduce) {
   .rjf-card, .rjf-arrow path, .rjf-icon { transition: none !important; animation: none !important; }
-  .rjf-card { opacity: 1; transform: none; }
+  .rjf-card { opacity: 1; }
   .rjf-arrow path { stroke-dashoffset: 0; }
 }
 </style>
