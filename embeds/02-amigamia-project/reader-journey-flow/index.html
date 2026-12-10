@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader journey flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Google+Sans+Flex:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SETTINGS: change these to restyle the flow.
+   ============================================================ */
+.rjf {
+  --accent: #4A4F86;        /* icons, arrows, active ring */
+  --ink: #2A1C19;           /* card borders, titles, hard shadow */
+  --text: #3D3A38;          /* body text */
+  --muted: #6E5E56;         /* the "leaves" card */
+  --card: #FFFBF3;          /* card background */
+  --page: #F5F0E3;          /* section background (set to transparent in Framer if the page already has it) */
+
+  --radius: 16px;
+  --border: 2px;
+  --gap: 12px;              /* space between a card and an arrow */
+  --pad: clamp(14px, 2.2cqi, 22px);
+  --title-size: clamp(15px, 1.7cqi, 17px);
+  --body-size: clamp(14px, 1.6cqi, 16px);
+  --icon-size: clamp(22px, 2.6cqi, 26px);
+  --card-min-h: 0px;        /* force equal heights in the stacked layout if you want */
+
+  --step-time: 900ms;       /* time each step stays lit before the next */
+  --move: 420ms;            /* transition speed */
+}
+/* Breakpoints use the width of the box the flow sits in, not the screen,
+   so it behaves the same inside a Framer embed of any size.
+   Stacked layout below 720px wide. Change the number in BOTH queries. */
+
+/* ============================================================ */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page, #F5F0E3); }
+
+.rjf-wrap {
+  container: flow / inline-size;
+  width: 100%;
+  padding: clamp(16px, 3vw, 32px);
+  background: var(--page);
+}
+.rjf {
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+  max-width: 1100px;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  font-family: "Google Sans Flex", system-ui, sans-serif;
+  color: var(--text);
+}
+
+/* Card */
+.rjf-card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--card-min-h);
+  padding: var(--pad);
+  background: var(--card);
+  border: var(--border) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 var(--ink);
+  opacity: .35;
+  transform: translateY(8px);
+  transition: opacity var(--move) ease, transform var(--move) cubic-bezier(.2,.8,.2,1), box-shadow var(--move) ease;
+}
+.rjf-card.is-seen { opacity: 1; transform: none; }
+.rjf-card.is-now  { box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
+
+.rjf-card--leave { border-style: dashed; border-color: var(--muted); background: transparent; }
+.rjf-card--leave .rjf-title, .rjf-card--leave .rjf-body { color: var(--muted); }
+.rjf-card--leave.is-now { box-shadow: none; transform: none; }
+.rjf-card--leave .rjf-icon { color: var(--muted); }
+
+.rjf-icon {
+  display: block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  color: var(--accent);
+  margin-bottom: clamp(14px, 2cqi, 22px);
+  transition: transform var(--move) ease, opacity var(--move) ease;
+}
+.rjf-title {
+  margin: 0 0 2px;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--title-size);
+  line-height: 1.3;
+  color: var(--ink);
+}
+.rjf-body { margin: 0; font-size: var(--body-size); line-height: 1.4; }
+
+/* Per-step moments */
+.rjf-card[data-i="2"].is-now .rjf-icon { animation: rjf-wobble 700ms ease; }
+.rjf-card--leave.is-now .rjf-icon { animation: rjf-exit 1100ms ease forwards; }
+.rjf-card--leave.is-gone { opacity: .7; }
+@keyframes rjf-wobble { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) } 60% { transform: rotate(10deg) } }
+@keyframes rjf-exit { 0% { transform: none; opacity: 1 } 60% { transform: translateX(-10px); opacity: 0 } 61% { transform: translateX(6px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+/* Arrow */
+.rjf-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  color: var(--accent);
+}
+.rjf-arrow svg { width: 28px; height: 14px; overflow: visible; }
+.rjf-arrow path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  transition: stroke-dashoffset var(--move) ease;
+}
+.rjf-arrow.is-seen path { stroke-dashoffset: 0; }
+
+/* Stacked layout */
+@container flow (max-width: 719px) {
+  .rjf { flex-direction: column; }
+  .rjf-card { flex: none; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; }
+  .rjf-icon { margin: 0; grid-row: span 2; }
+  .rjf-arrow { width: auto; height: 24px; }
+  .rjf-arrow svg { transform: rotate(90deg); }
+}
+/* Fallback for browsers without container queries */
+@supports not (container-type: inline-size) {
+  @media (max-width: 719px) {
+    .rjf { flex-direction: column; }
+    .rjf-arrow svg { transform: rotate(90deg); }
+  }
+}
+
+/* Static for people who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  .rjf-card, .rjf-arrow path, .rjf-icon { transition: none !important; animation: none !important; }
+  .rjf-card { opacity: 1; transform: none; }
+  .rjf-arrow path { stroke-dashoffset: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="rjf-wrap">
+  <ol class="rjf" aria-label="How a reader moves through Amiga Mia today" data-loop="true">
+    <li class="rjf-card" data-i="0">
+      <svg class="rjf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 16.5s-4-2.4-4-5.1A2.2 2.2 0 0 1 12 10a2.2 2.2 0 0 1 4 1.4c0 2.7-4 5.1-4 5.1z"/></svg>
+      <p class="rjf-title">1. Sees a post</p>
+      <p class="rjf-body">on Instagram or TikTok</p>
+    </li>
+    <li class="rjf-arrow" aria-hidden="true"><svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h25M20 1.5 26 7l-6 5.5"/></svg></li>
+    <li class="rjf-card" data-i="1">
+      <svg class="rjf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M10 11h5M10 14h5M10 17h3"/></svg>
+      <p class="rjf-title">2. Taps through</p>
+      <p class="rjf-body">to one article</p>
+    </li>
+    <li class="rjf-arrow" aria-hidden="true"><svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h25M20 1.5 26 7l-6 5.5"/></svg></li>
+    <li class="rjf-card" data-i="2">
+      <svg class="rjf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17.2h.01"/></svg>
+      <p class="rjf-title">3. Finishes reading</p>
+      <p class="rjf-body">with no clear next step</p>
+    </li>
+    <li class="rjf-arrow" aria-hidden="true"><svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h25M20 1.5 26 7l-6 5.5"/></svg></li>
+    <li class="rjf-card rjf-card--leave" data-i="3">
+      <svg class="rjf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M14 12H4M8 8l-4 4 4 4"/></svg>
+      <p class="rjf-title">4. Leaves</p>
+      <p class="rjf-body">after one page</p>
+    </li>
+  </ol>
+</div>
+
+<script>
+(() => {
+  const root = document.querySelector(".rjf");
+  const items = [...root.children];            // card, arrow, card, arrow...
+  const cards = items.filter(el => el.classList.contains("rjf-card"));
+  const loop = root.dataset.loop === "true";
+  const ms = name => parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduce) { items.forEach(el => el.classList.add("is-seen")); return; }
+
+  let timer = null;
+  const reset = () => items.forEach(el => el.classList.remove("is-seen", "is-now", "is-gone"));
+
+  function play() {
+    reset();
+    const step = ms("--step-time");
+    let t = 300;
+    items.forEach((el, n) => {
+      timer = setTimeout(() => {
+        el.classList.add("is-seen");
+        if (el.classList.contains("rjf-card")) {
+          cards.forEach(c => c.classList.remove("is-now"));
+          el.classList.add("is-now");
+        }
+      }, t);
+      t += el.classList.contains("rjf-card") ? step : step / 2;
+    });
+    // Reader drops off: last card greys out, then the loop restarts
+    setTimeout(() => cards.at(-1).classList.add("is-gone"), t + 400);
+    if (loop) timer = setTimeout(play, t + 2600);
+  }
+
+  // Start when the flow scrolls into view, once
+  new IntersectionObserver((entries, io) => {
+    if (entries[0].isIntersecting) { play(); io.disconnect(); }
+  }, { threshold: 0.4 }).observe(root);
+})();
+</script>
+</body>
+</html>
