@@ -82,7 +82,6 @@ body { font-family: var(--font); color: var(--ink); }
 .legend {
   width: var(--legend-w); flex: 0 1 auto; min-width: 0; padding: 28px 12px 0;
   margin: 0 -12px;
-  position: sticky; top: 16px;                    /* stays in view while the page scrolls */
 }
 .legend h2 { margin: 0; font: 700 20px/1.2 var(--font); letter-spacing: -.01em; }
 .legend .sub { margin: 4px 0 20px; font: 400 15px/1.4 var(--font); color: var(--muted); }
@@ -109,12 +108,12 @@ body { font-family: var(--font); color: var(--ink); }
 /* ---------- Narrow: legend goes under the page ---------- */
 @container am (max-width: 671px) {
   .fig { --rail-w: 56px; --gap: 28px; flex-direction: column; align-items: center; padding: 16px; }
-  .legend { width: 100%; max-width: var(--legend-w); padding-top: 0; margin: 0; position: static; }
+  .legend { width: 100%; max-width: var(--legend-w); padding-top: 0; margin: 0; }
 }
 @supports not (container-type: inline-size) {
   @media (max-width: 671px) {
     .fig { --rail-w: 56px; --gap: 28px; flex-direction: column; align-items: center; padding: 16px; }
-    .legend { width: 100%; max-width: var(--legend-w); padding-top: 0; margin: 0; position: static; }
+    .legend { width: 100%; max-width: var(--legend-w); padding-top: 0; margin: 0; }
   }
 }
 </style>
@@ -184,34 +183,6 @@ body { font-family: var(--font); color: var(--ink); }
       locked = locked === n ? null : n; show(locked);
     });
   });
-})();
-</script>
-<script>
-/* Sticky legend inside an embed. CSS sticky can't work in an iframe that is as tall as the
-   figure, so when this file sits in a same-origin iframe, follow the parent page's scroll instead.
-   If the parent can't be read, nothing happens and the legend just stays at the top. */
-(function () {
-  var fig = document.getElementById('fig');
-  var legend = fig.querySelector('.legend');
-  var frame = null, host = null;
-  try { frame = window.frameElement; host = window.parent; } catch (e) {}
-  if (!frame || !host || host === window) return;
-  var TOP = 16;                                    // gap under the top of the screen
-  legend.style.position = 'static'; legend.style.maxHeight = 'none'; legend.style.overflow = 'visible';
-  function update() {
-    if (getComputedStyle(fig).flexDirection === 'column') { legend.style.transform = ''; return; }
-    var r = frame.getBoundingClientRect();
-    var natural = fig.offsetTop + parseFloat(getComputedStyle(fig).paddingTop);
-    var room = fig.offsetHeight - parseFloat(getComputedStyle(fig).paddingBottom) - natural - legend.offsetHeight;
-    var y = Math.min(Math.max(0, TOP - r.top - natural), Math.max(0, room));
-    legend.style.transform = 'translateY(' + y + 'px)';
-  }
-  try {
-    host.addEventListener('scroll', update, { passive: true, capture: true });
-    host.addEventListener('resize', update);
-  } catch (e) { return; }
-  window.addEventListener('resize', update);
-  update();
 })();
 </script>
 </body>
